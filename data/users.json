@@ -1,0 +1,35 @@
+[
+  {
+    "id": "admin-001",
+    "name": "Admin User",
+    "email": "admin@deconest.com",
+    "password": "$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi",
+    "role": "admin",
+    "avatar": "",
+    "phone": "",
+    "addresses": [],
+    "createdAt": "2026-04-27T18:07:07.561Z"
+  },
+  {
+    "id": "c0579e6b-48b6-4c55-939d-83eaa71b9e50",
+    "name": "likitha",
+    "email": "likithasiripurapu@gmail.com",
+    "password": "$2a$10$TNALU4bZnK7hxpINdDSNBuWx9OCZYYfmZXBuE1ctRlcU3wxaOYHWS",
+    "role": "admin",
+    "avatar": "",
+    "phone": "",
+    "addresses": [],
+    "createdAt": "2026-04-27T18:13:32.187Z"
+  },
+  {
+    "id": "33276419-7329-400b-b42c-2d0cbab60e66",
+    "name": "Siddharth reddy anugu",
+    "email": "Siddharthreddyanugu@gmail.com",
+    "password": "$2a$10$yyqjwKTElyAdEnY7bDeiNeU8/UKMhkMg87hOY0ULAXkN7DtGn3QFe",
+    "role": "delivery",
+    "avatar": "",
+    "phone": "",
+    "addresses": [],
+    "createdAt": "2026-04-28T15:26:22.025Z"
+  }
+]

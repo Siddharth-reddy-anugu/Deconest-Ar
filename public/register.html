@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — Deco Nest</title>
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/global.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <style>
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: var(--bg); position: relative; padding: 40px 20px;
+    }
+    .video-bg {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      object-fit: cover; opacity: 0.35; z-index: 0; pointer-events: none;
+    }
+    [data-theme="light"] .video-bg { opacity: 0.15; filter: grayscale(1); }
+
+    .auth-container {
+      position: relative; z-index: 10; width: 100%; max-width: 520px;
+      padding: 48px; border-radius: var(--radius-xl);
+      background: var(--surface-glass);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-lg);
+      animation: modalIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    [data-theme="dark"] .auth-container { background: rgba(10, 10, 10, 0.65); border-color: rgba(255,255,255,0.1); }
+    [data-theme="light"] .auth-container { background: rgba(255, 255, 255, 0.85); border-color: var(--border); }
+
+    .auth-logo { text-align: center; font-size: 2rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 8px; color: var(--text); }
+    .auth-logo span { color: var(--accent); }
+    .auth-subtitle { text-align: center; color: var(--text-secondary); margin-bottom: 32px; font-weight: 300; }
+    
+    .auth-container .form-control { 
+      background: var(--bg-secondary); border: 1px solid var(--border); color: var(--text); border-radius: var(--radius-full); 
+    }
+    [data-theme="dark"] .auth-container .form-control { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1); color: white; }
+    
+    .auth-container .form-control:focus { background: rgba(255,255,255,0.1); border-color: var(--accent); box-shadow: 0 0 15px rgba(181,173,136,0.3); }
+    .auth-container .form-label { color: var(--text-secondary); }
+    [data-theme="dark"] .auth-container .form-label { color: rgba(255,255,255,0.9); }
+    
+    .auth-container .icon { filter: var(--icon-filter); opacity: 0.7; }
+    [data-theme="dark"] .auth-container .icon { filter: invert(1); }
+    
+    .auth-container a { color: var(--accent); font-weight: 500; transition: 0.3s; }
+    .auth-container a:hover { color: var(--accent-hover); text-decoration: underline; }
+    
+    .password-wrapper { position: relative; }
+    .password-wrapper .toggle-pw { 
+      position: absolute; right: 16px; top: 50%; transform: translateY(-50%); 
+      background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 1rem; 
+    }
+    
+    .theme-toggle-fixed { 
+      position: fixed; top: 32px; right: 32px; z-index: 100; 
+      background: var(--surface); backdrop-filter: blur(12px); border: 1px solid var(--border); 
+      color: var(--text); width: 48px; height: 48px; border-radius: 50%; 
+      display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s; 
+    }
+    .theme-toggle-fixed:hover { background: var(--accent); color: #000; }
+    
+    .password-strength { height: 4px; border-radius: 2px; margin-top: 8px; background: var(--bg-secondary); overflow: hidden; margin-left: 16px; margin-right: 16px; }
+    [data-theme="dark"] .password-strength { background: rgba(255,255,255,0.1); }
+    .password-strength-fill { height: 100%; width: 0; transition: width 0.3s, background 0.3s; border-radius: 2px; }
+    .strength-label { font-size: 0.78rem; margin-top: 5px; margin-left: 16px; }
+
+  </style>
+</head>
+<body>
+  <video autoplay muted loop playsinline class="video-bg">
+    <source src="https://cdn.coverr.co/videos/coverr-interior-of-a-modern-living-room-4813/1080p.mp4" type="video/mp4">
+  </video>
+
+  <button class="theme-toggle-fixed" id="themeToggle" title="Toggle theme">🌙</button>
+
+  <div class="auth-container">
+    <div class="auth-logo">Deco<span>Nest</span></div>
+    <p class="auth-subtitle">Join the premium experience</p>
+
+    <form id="registerForm" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="name">Full Name</label>
+        <div class="input-icon">
+          <span class="icon">👤</span>
+          <input type="text" id="name" class="form-control" placeholder="John Smith" required />
+        </div>
+        <div class="form-error" id="nameError"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="email">Email address</label>
+        <div class="input-icon">
+          <span class="icon">✉️</span>
+          <input type="email" id="email" class="form-control" placeholder="you@example.com" required />
+        </div>
+        <div class="form-error" id="emailError"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="password" class="form-control" placeholder="Min. 8 characters" required />
+          <button type="button" class="toggle-pw" id="togglePw">👁️</button>
+        </div>
+        <div class="password-strength"><div class="password-strength-fill" id="strengthFill"></div></div>
+        <div class="strength-label" id="strengthLabel"></div>
+        <div class="form-error" id="passwordError"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="confirmPassword">Confirm Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="confirmPassword" class="form-control" placeholder="Repeat your password" required />
+          <button type="button" class="toggle-pw" id="togglePw2">👁️</button>
+        </div>
+        <div class="form-error" id="confirmError"></div>
+      </div>
+      <div class="form-error" id="formError" style="margin-bottom:16px;text-align:center;"></div>
+      
+      <button type="submit" class="btn btn-accent btn-full btn-lg" id="registerBtn">Create Account</button>
+    </form>
+
+    <div style="text-align:center;margin-top:24px;font-size:0.9rem;color:rgba(255,255,255,0.6);">
+      Already have an account? <a href="/">Sign In</a>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="/js/theme.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    if (localStorage.getItem('dn_token')) window.location.href = '/home.html';
+    const togglePw = document.getElementById('togglePw');
+    const togglePw2 = document.getElementById('togglePw2');
+    const pwInput = document.getElementById('password');
+    const cpInput = document.getElementById('confirmPassword');
+    togglePw.addEventListener('click', () => { pwInput.type = pwInput.type==='password'?'text':'password'; togglePw.textContent = pwInput.type==='password'?'👁️':'🙈'; });
+    togglePw2.addEventListener('click', () => { cpInput.type = cpInput.type==='password'?'text':'password'; togglePw2.textContent = cpInput.type==='password'?'👁️':'🙈'; });
+
+    pwInput.addEventListener('input', () => {
+      const v = pwInput.value; const fill = document.getElementById('strengthFill'); const label = document.getElementById('strengthLabel');
+      let score = 0;
+      if (v.length >= 8) score++; if (/[A-Z]/.test(v)) score++; if (/[0-9]/.test(v)) score++; if (/[^A-Za-z0-9]/.test(v)) score++;
+      const levels = [{w:'20%',c:'#E53E3E',t:'Weak'},{w:'45%',c:'#F6AD00',t:'Fair'},{w:'70%',c:'#3182CE',t:'Good'},{w:'100%',c:'#b5ad88',t:'Strong'}];
+      const l = levels[score-1] || {w:'0%',c:'transparent',t:''};
+      fill.style.width = l.w; fill.style.background = l.c; label.textContent = l.t; label.style.color = l.c;
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      ['nameError','emailError','passwordError','confirmError','formError'].forEach(id => document.getElementById(id).textContent='');
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = pwInput.value;
+      const confirm = cpInput.value;
+      let valid = true;
+      if (!name) { document.getElementById('nameError').textContent='Name is required.'; valid=false; }
+      if (!email) { document.getElementById('emailError').textContent='Email is required.'; valid=false; }
+      if (password.length < 8) { document.getElementById('passwordError').textContent='Password must be at least 8 characters.'; valid=false; }
+      if (password !== confirm) { document.getElementById('confirmError').textContent='Passwords do not match.'; valid=false; }
+      if (!valid) return;
+      const btn = document.getElementById('registerBtn');
+      btn.disabled = true; btn.textContent = 'Creating account…';
+      try {
+        const res = await fetch('/api/auth/register', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({name,email,password}) });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+        localStorage.setItem('dn_token', data.token);
+        localStorage.setItem('dn_user', JSON.stringify(data.user));
+        showToast('Account created! Welcome to Deco Nest.', 'success');
+        setTimeout(() => window.location.href = '/home.html', 800);
+      } catch (err) {
+        document.getElementById('formError').textContent = err.message || 'Registration failed.';
+        btn.disabled = false; btn.textContent = 'Create Account';
+      }
+    });
+  </script>
+</body>
+</html>

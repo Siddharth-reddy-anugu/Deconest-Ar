@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — Deco Nest</title>
+  <link rel="stylesheet" href="/css/variables.css" /><link rel="stylesheet" href="/css/global.css" /><link rel="stylesheet" href="/css/components.css" />
+  <style>
+    .checkout-layout{display:grid;grid-template-columns:1fr 400px;gap:40px;padding:40px 0;align-items:start}
+    .checkout-step{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;margin-bottom:24px}
+    .step-title{font-size:1.2rem;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+    .step-num{width:28px;height:28px;background:var(--primary);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.9rem;font-weight:700}
+    .payment-methods{display:flex;gap:16px;margin-top:16px}
+    .payment-method{flex:1;border:2px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center;cursor:pointer;transition:all var(--transition)}
+    .payment-method:hover{border-color:var(--primary);background:var(--primary-light)}
+    .payment-method.active{border-color:var(--primary);background:var(--primary-light);color:var(--primary);font-weight:600}
+    .summary-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;position:sticky;top:calc(var(--header-height)+20px)}
+    .summary-item{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+    .summary-item img{width:60px;height:60px;border-radius:var(--radius-sm);object-fit:cover}
+    .summary-row{display:flex;justify-content:space-between;padding:8px 0;font-size:0.9rem}
+    .summary-total{font-size:1.2rem;font-weight:800;padding-top:16px;border-top:1px solid var(--border-light);margin-top:8px}
+    @media(max-width:900px){.checkout-layout{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo" href="/home.html"><div class="logo-icon">🛋️</div><span class="logo-text">Deco<span>Nest</span></span></a>
+      <a href="/cart.html" style="font-size:0.9rem;font-weight:600;margin-left:auto;">← Back to Cart</a>
+    </div>
+  </header>
+  <div class="page-wrapper">
+    <div class="container">
+      <div class="checkout-layout">
+        <div>
+          <form id="checkoutForm">
+            <div class="checkout-step">
+              <h2 class="step-title"><div class="step-num">1</div> Shipping Address</h2>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">First Name</label><input type="text" id="fn" class="form-control" required /></div>
+                <div class="form-group"><label class="form-label">Last Name</label><input type="text" id="ln" class="form-control" required /></div>
+              </div>
+              <div class="form-group"><label class="form-label">Address</label><input type="text" id="addr" class="form-control" placeholder="Street address" required /></div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">City</label><input type="text" id="city" class="form-control" required /></div>
+                <div class="form-group"><label class="form-label">ZIP / Postal Code</label><input type="text" id="zip" class="form-control" required /></div>
+              </div>
+              <div class="form-group"><label class="form-label">Phone Number</label><input type="tel" id="phone" class="form-control" required /></div>
+            </div>
+            <div class="checkout-step">
+              <h2 class="step-title"><div class="step-num">2</div> Payment Method</h2>
+              <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:12px;">This is a demo. No real payment will be processed.</p>
+              <div class="payment-methods">
+                <div class="payment-method active" data-method="Card">💳 Credit Card (Simulated)</div>
+                <div class="payment-method" data-method="COD">💵 Cash on Delivery</div>
+              </div>
+              <input type="hidden" id="paymentMethod" value="Card" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-full btn-lg" id="placeOrderBtn">Place Order</button>
+          </form>
+        </div>
+        <div class="summary-card">
+          <h3 style="margin-bottom:20px;">Order Summary</h3>
+          <div id="checkoutItems" style="margin-bottom:20px;max-height:300px;overflow-y:auto;"></div>
+          <div class="summary-row"><span>Subtotal</span><span id="cSubtotal"></span></div>
+          <div class="summary-row"><span>Shipping</span><span id="cShipping"></span></div>
+          <div class="summary-row" id="cDiscRow" style="display:none;color:var(--success);"><span>Discount</span><span id="cDiscount"></span></div>
+          <div class="summary-row summary-total"><span>Total</span><span id="cTotal"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="modal-overlay" id="successModal">
+    <div class="modal" style="text-align:center;max-width:400px;padding:40px 32px;">
+      <div style="font-size:4rem;margin-bottom:16px;">🎉</div>
+      <h2 style="margin-bottom:12px;">Order Placed!</h2>
+      <p style="color:var(--text-muted);margin-bottom:24px;">Thank you for shopping with Deco Nest. Your order has been placed successfully.</p>
+      <p style="font-size:0.875rem;font-weight:600;margin-bottom:32px;">Order ID: <span id="successOrderId" style="color:var(--primary);"></span></p>
+      <a href="/home.html" class="btn btn-primary btn-full">Continue Shopping</a>
+      <a href="/dashboard.html" class="btn btn-ghost btn-full" style="margin-top:12px;">View Orders</a>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="/js/theme.js"></script><script src="/js/utils.js"></script><script src="/js/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wishlist — Deco Nest</title>
+  <link rel="stylesheet" href="/css/variables.css" /><link rel="stylesheet" href="/css/global.css" /><link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo" href="/home.html"><div class="logo-icon">🛋️</div><span class="logo-text">Deco<span>Nest</span></span></a>
+      <div class="search-bar">
+        <div class="magnificent-search">
+          <input type="text" id="searchInput" class="search-input" placeholder="Search furniture…" autocomplete="off" />
+          <span class="search-icon">🔍</span>
+        </div>
+        <div class="search-suggestions" id="searchSuggestions"></div>
+      </div>
+      <nav class="header-nav">
+        <a class="nav-link" href="/home.html"><span class="nav-icon">🏠</span><span>Home</span></a>
+        <a class="nav-link" href="/wishlist.html"><span class="nav-icon">❤️</span><span>Wishlist</span></a>
+        <a class="nav-link" href="/cart.html"><span class="nav-icon">🛒</span><span>Cart</span></a>
+        <a class="nav-link" href="/dashboard.html"><span class="nav-icon">👤</span><span id="navUserName">Account</span></a>
+
+        <button class="theme-toggle" id="themeToggle">🌙</button>
+      </nav>
+    </div>
+  </header>
+  <div class="page-wrapper">
+    <div class="container" style="padding-top:32px;">
+      <h1 style="margin-bottom:24px;">My Wishlist</h1>
+      <div id="wishlistGrid" class="products-grid">
+        <div class="loading-overlay" style="grid-column:1/-1;"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+    <footer class="footer" style="margin-top: 100px;">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand"><a class="logo" href="/"><span class="logo-text">Deco<span>Nest</span></span></a><p>Experience premium furniture in your space.</p></div>
+          <div class="footer-col"><h5>Shop</h5><ul><li><a href="#">Living Room</a></li><li><a href="#">Bedroom</a></li><li><a href="#">Dining</a></li><li><a href="#">New Arrivals</a></li></ul></div>
+          <div class="footer-col"><h5>Support</h5><ul><li><a href="#">Contact Us</a></li><li><a href="#">FAQs</a></li><li><a href="#">Shipping &amp; Returns</a></li><li><a href="#">Order Tracking</a></li></ul></div>
+          <div class="footer-col"><h5>Company</h5><ul><li><a href="#">About Us</a></li><li><a href="#">Careers</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 Deco Nest. All rights reserved.</p><div style="display:flex;gap:16px;color:var(--text-muted);"><span>Fb</span><span>Tw</span><span>Ig</span></div></div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="/js/theme.js"></script><script src="/js/utils.js"></script>
+  <script>
+    (function() {
+      const u = getUser();
+      if (u && u.name) {
+        const el = document.getElementById('navUserName');
+        if (el) el.textContent = u.name.split(' ')[0];
+      }
+    })();
+  </script>
+  <script src="/js/wishlist.js"></script>
+
+</body>
+</html>

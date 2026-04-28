@@ -1,0 +1,103 @@
+/* ===== CSS VARIABLES ===== */
+:root {
+  /* Colors - Light Mode (Clean White) */
+  --bg: #FFFFFF;
+  --bg-secondary: #F5F5F5;
+  --surface: #FFFFFF;
+  --surface-2: #FAFAFA;
+  --border: #E0E0E0;
+  --border-light: #EEEEEE;
+  --surface-glass: rgba(255, 255, 255, 0.8);
+  --icon-filter: none;
+
+
+  /* Brand - Black & Gold */
+  --primary: #0A0A0A;
+  --primary-hover: #222222;
+  --primary-light: #EBEBEB;
+  --accent: #b5ad88; /* Gold from user code */
+  --accent-hover: #9c9470;
+  --accent-light: rgba(181, 173, 136, 0.15);
+
+  /* Text */
+  --text: #0A0A0A;
+  --text-secondary: #4A4A4A;
+  --text-muted: #757575;
+  --text-light: #9E9E9E;
+
+  /* Status */
+  --success: #2E7D32;
+  --success-bg: #E8F5E9;
+  --warning: #F57F17;
+  --warning-bg: #FFFDE7;
+  --error: #C62828;
+  --error-bg: #FFEBEE;
+  --info: #1565C0;
+  --info-bg: #E3F2FD;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+  --shadow: 0 4px 16px rgba(0,0,0,0.06);
+  --shadow-md: 0 8px 32px rgba(0,0,0,0.08);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.12);
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition: 0.3s ease;
+  --transition-slow: 0.5s ease;
+
+  /* Layout */
+  --sidebar-width: 260px;
+  --header-height: 80px;
+
+  /* Z-index */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal: 500;
+  --z-toast: 800;
+}
+
+/* Dark Mode (Deep Black) */
+[data-theme="dark"] {
+  --bg: #0A0A0A;
+  --bg-secondary: #121212;
+  --surface: #171717;
+  --surface-2: #1E1E1E;
+  --border: #2A2A2A;
+  --border-light: #222222;
+  --surface-glass: rgba(10, 10, 10, 0.65);
+  --icon-filter: invert(1);
+
+
+  --primary: #FFFFFF;
+  --primary-hover: #E0E0E0;
+  --primary-light: #222222;
+  --accent: #b5ad88;
+  --accent-hover: #c4bd9e;
+  --accent-light: rgba(181, 173, 136, 0.2);
+
+  --text: #FFFFFF;
+  --text-secondary: #E0E0E0;
+  --text-muted: #9E9E9E;
+  --text-light: #757575;
+
+  --success: #81C784;
+  --success-bg: rgba(76, 175, 80, 0.1);
+  --warning: #FFD54F;
+  --warning-bg: rgba(255, 193, 7, 0.1);
+  --error: #E57373;
+  --error-bg: rgba(244, 67, 54, 0.1);
+  --info: #64B5F6;
+  --info-bg: rgba(33, 150, 243, 0.1);
+
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.4);
+  --shadow: 0 4px 16px rgba(0,0,0,0.5);
+  --shadow-md: 0 8px 32px rgba(0,0,0,0.6);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.7);
+}

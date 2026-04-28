@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product — Deco Nest</title>
+  <link rel="stylesheet" href="/css/variables.css" /><link rel="stylesheet" href="/css/global.css" /><link rel="stylesheet" href="/css/components.css" />
+  <style>
+    .product-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:40px 0;align-items:start}
+    .gallery{position:sticky;top:calc(var(--header-height)+20px)}
+    .gallery-main{border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/3;background:var(--bg-secondary);margin-bottom:12px}
+    .gallery-main img{width:100%;height:100%;object-fit:cover}
+    .gallery-thumbs{display:flex;gap:10px}
+    .gallery-thumb{width:72px;height:72px;border-radius:var(--radius);overflow:hidden;border:2px solid var(--border);cursor:pointer;transition:border-color var(--transition)}
+    .gallery-thumb:hover,.gallery-thumb.active{border-color:var(--primary)}
+    .gallery-thumb img{width:100%;height:100%;object-fit:cover}
+    .color-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+    .color-btn{padding:6px 16px;border-radius:var(--radius-full);border:2px solid var(--border);background:var(--surface);font-size:0.85rem;font-weight:500;cursor:pointer;transition:all var(--transition)}
+    .color-btn:hover,.color-btn.active{border-color:var(--primary);color:var(--primary);background:var(--primary-light)}
+    .ar-btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 20px;background:linear-gradient(135deg,#1A3D1C,#3A7A3C);color:white;border:none;border-radius:var(--radius);font-size:0.9rem;font-weight:600;cursor:pointer;transition:all var(--transition);width:100%;margin-bottom:24px}
+    .ar-btn:hover{opacity:0.9;transform:translateY(-1px)}
+    .specs-table{width:100%;border-collapse:collapse}
+    .specs-table tr{border-bottom:1px solid var(--border-light)}
+    .specs-table td{padding:10px 0;font-size:0.9rem}
+    .specs-table td:first-child{color:var(--text-muted);width:40%;font-weight:500}
+    .related-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .ar-modal-content{position:relative;border-radius:var(--radius-lg);overflow:hidden}
+    .ar-room{width:100%;aspect-ratio:16/9;object-fit:cover}
+    .ar-product-overlay{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);width:35%;opacity:0.92;filter:drop-shadow(0 16px 32px rgba(0,0,0,0.4));animation:arFloat 3s ease-in-out infinite}
+    @keyframes arFloat{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px)}}
+    .ar-label{position:absolute;top:16px;left:16px;background:rgba(0,0,0,0.6);color:white;padding:6px 14px;border-radius:var(--radius-full);font-size:0.8rem;font-weight:600}
+    .product-highlights{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+    .highlight{display:flex;align-items:center;gap:10px;font-size:0.875rem;color:var(--text-secondary)}
+    @media(max-width:900px){.product-layout{grid-template-columns:1fr}.gallery{position:static}.related-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:500px){.related-grid{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo" href="/home.html"><div class="logo-icon">🛋️</div><span class="logo-text">Deco<span>Nest</span></span></a>
+      <div class="search-bar">
+        <div class="magnificent-search">
+          <input type="text" id="searchInput" class="search-input" placeholder="Search furniture…" autocomplete="off" />
+          <span class="search-icon">🔍</span>
+        </div>
+        <div class="search-suggestions" id="searchSuggestions"></div>
+      </div>
+      <nav class="header-nav">
+        <a class="nav-link" href="/home.html"><span class="nav-icon">🏠</span><span>Home</span></a>
+        <a class="nav-link" href="/wishlist.html"><span class="nav-icon">❤️</span><span>Wishlist</span></a>
+        <a class="nav-link" href="/cart.html"><span class="nav-icon">🛒</span><span>Cart</span><span class="nav-badge" id="cartBadge" style="display:none">0</span></a>
+        <a class="nav-link" href="/dashboard.html"><span class="nav-icon">👤</span><span id="navUserName">Account</span></a>
+
+        <button class="theme-toggle" id="themeToggle">🌙</button>
+      </nav>
+    </div>
+  </header>
+  <div class="page-wrapper">
+    <div class="container" style="padding-top:32px;">
+      <div class="breadcrumb" id="breadcrumb"><a href="/home.html">Home</a><span class="sep">›</span><span class="current" id="breadProduct">Loading…</span></div>
+      <div id="productContent"><div class="loading-overlay"><div class="spinner"></div></div></div>
+        <div id="relatedSection" style="display:none;margin-top:80px;">
+          <div class="section-header">
+            <div>
+              <p class="subtitle">Complete the Look</p>
+              <h3>Related Products</h3>
+            </div>
+          </div>
+          <div class="grid" id="relatedGrid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 32px;"></div>
+        </div>
+
+        <div id="recentSection" class="recently-viewed" style="display:none;">
+          <div class="section-header">
+            <div>
+              <p class="subtitle">Your History</p>
+              <h3>Recently Viewed</h3>
+            </div>
+          </div>
+          <div class="history-grid"></div>
+        </div>
+      </div>
+      <div id="reviewsSection" style="display:none;margin-top:48px;">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="reviews">Reviews (<span id="reviewCount">0</span>)</button>
+          <button class="tab-btn" data-tab="specs">Specifications</button>
+          <button class="tab-btn" data-tab="shipping">Shipping & Returns</button>
+        </div>
+        <div class="tab-pane active" id="tab-reviews">
+          <div id="reviewSummary" style="margin-bottom:24px;padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);display:flex;align-items:center;gap:32px;flex-wrap:wrap;">
+            <div style="text-align:center;"><div style="font-size:3.5rem;font-weight:800;line-height:1;" id="avgRating">-</div><div id="avgStars" style="font-size:1.4rem;margin:4px 0;"></div><div style="font-size:0.85rem;color:var(--text-muted);" id="totalReviews">0 reviews</div></div>
+            <div id="ratingBars" style="flex:1;min-width:200px;"></div>
+          </div>
+          <div id="reviewsList" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;"></div>
+          <div style="margin-top:24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;">
+            <h4 style="margin-bottom:16px;">Write a Review</h4>
+            <form id="reviewForm">
+              <div class="form-group"><label class="form-label">Your Rating *</label><div class="star-input" id="starInput"><span class="star" data-v="1">★</span><span class="star" data-v="2">★</span><span class="star" data-v="3">★</span><span class="star" data-v="4">★</span><span class="star" data-v="5">★</span></div></div>
+              <div class="form-group"><label class="form-label" for="reviewTitle">Title</label><input type="text" id="reviewTitle" class="form-control" placeholder="Sum up your experience" /></div>
+              <div class="form-group"><label class="form-label" for="reviewComment">Comment *</label><textarea id="reviewComment" class="form-control" rows="4" placeholder="Tell others what you think…"></textarea></div>
+              <div class="form-error" id="reviewError"></div>
+              <button type="submit" class="btn btn-primary" id="reviewSubmitBtn">Submit Review</button>
+            </form>
+          </div>
+        </div>
+        <div class="tab-pane" id="tab-specs"><div id="specsContent"></div></div>
+        <div class="tab-pane" id="tab-shipping">
+          <div style="max-width:600px;">
+            <h4 style="margin-bottom:12px;">Shipping Information</h4><p>Free delivery on orders over $500. Standard shipping 5–10 business days.</p>
+            <h4 style="margin:20px 0 12px;">Return Policy</h4><p>30-day hassle-free returns. Items must be in original condition.</p>
+            <h4 style="margin:20px 0 12px;">Assembly</h4><p>Full assembly instructions included. Professional assembly available at checkout.</p>
+          </div>
+        </div>
+      </div>
+      <div id="relatedSection" style="display:none;margin-top:48px;margin-bottom:48px;">
+        <div class="section-header"><div><p style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--accent);margin-bottom:6px;">You Might Also Like</p><h2>Related Products</h2></div></div>
+        <div class="related-grid" id="relatedGrid"></div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand"><a class="logo" href="/"><span class="logo-text">Deco<span>Nest</span></span></a><p>Experience premium furniture in your space.</p></div>
+          <div class="footer-col"><h5>Shop</h5><ul><li><a href="#">Living Room</a></li><li><a href="#">Bedroom</a></li><li><a href="#">Dining</a></li><li><a href="#">New Arrivals</a></li></ul></div>
+          <div class="footer-col"><h5>Support</h5><ul><li><a href="#">Contact Us</a></li><li><a href="#">FAQs</a></li><li><a href="#">Shipping &amp; Returns</a></li><li><a href="#">Order Tracking</a></li></ul></div>
+          <div class="footer-col"><h5>Company</h5><ul><li><a href="#">About Us</a></li><li><a href="#">Careers</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 Deco Nest. All rights reserved.</p><div style="display:flex;gap:16px;color:var(--text-muted);"><span>Fb</span><span>Tw</span><span>Ig</span></div></div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="arModal" class="modal-overlay ar-modal-overlay">
+      <div class="ar-container">
+        <!-- Camera Feed -->
+        <video id="arVideo" autoplay playsinline muted></video>
+        <canvas id="arCanvas" style="display:none;"></canvas>
+        
+        <!-- UI Overlays -->
+        <div class="ar-ui-top">
+          <button class="ar-close-btn" onclick="closeAR()">&times;</button>
+          <div class="ar-status">📱 AR Mode Active</div>
+        </div>
+
+        <!-- The Product Image (Interactive) -->
+        <div id="arDraggable" class="ar-draggable">
+          <img src="" id="arProductImg" alt="AR Product" />
+          <div class="ar-controls">
+            <button class="control-btn" id="rotateLeft">↺</button>
+            <button class="control-btn" id="scaleDown">−</button>
+            <button class="control-btn" id="scaleUp">+</button>
+            <button class="control-btn" id="rotateRight">↻</button>
+          </div>
+        </div>
+
+        <div class="ar-ui-bottom">
+          <p id="arProductName" class="ar-product-name"></p>
+          <button class="ar-capture-btn" id="arCapture">📸 Take Photo</button>
+          <p class="ar-hint">Pinch to scale • Drag to move</p>
+        </div>
+      </div>
+    </div>
+
+  <div id="toast-container"></div>
+  <script src="/js/theme.js"></script><script src="/js/utils.js"></script>
+  <script>
+    (function() {
+      const u = getUser();
+      if (u && u.name) {
+        const el = document.getElementById('navUserName');
+        if (el) el.textContent = u.name.split(' ')[0];
+      }
+    })();
+  </script>
+  <script src="/js/history.js"></script>
+  <script src="/js/product.js"></script>
+
+</body>
+</html>

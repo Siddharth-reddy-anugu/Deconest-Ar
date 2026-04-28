@@ -1,0 +1,186 @@
+[
+  {
+    "id": "ORD-185E1330",
+    "userId": "c0579e6b-48b6-4c55-939d-83eaa71b9e50",
+    "userName": "likitha",
+    "userEmail": "likithasiripurapu@gmail.com",
+    "items": [
+      {
+        "productId": "p001",
+        "name": "Aria Sectional Sofa",
+        "price": 1299,
+        "image": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800",
+        "quantity": 1,
+        "color": null
+      }
+    ],
+    "shippingAddress": {
+      "firstName": "likitha",
+      "lastName": "Siripurapu",
+      "address": "Vizag",
+      "city": "Vizag",
+      "zip": "501505",
+      "phone": "9515419988"
+    },
+    "paymentMethod": "COD",
+    "subtotal": 1299,
+    "shipping": 0,
+    "discount": 0,
+    "total": 1299,
+    "coupon": null,
+    "status": "Delivered",
+    "statusHistory": [
+      {
+        "status": "Processing",
+        "date": "2026-04-27T18:15:37.040Z"
+      },
+      {
+        "status": "Shipped",
+        "date": "2026-04-28T17:40:28.189Z"
+      },
+      {
+        "status": "Delivered",
+        "date": "2026-04-28T17:48:56.766Z"
+      }
+    ],
+    "createdAt": "2026-04-27T18:15:37.040Z"
+  },
+  {
+    "id": "ORD-17233CA6",
+    "userId": "c0579e6b-48b6-4c55-939d-83eaa71b9e50",
+    "userName": "likitha",
+    "userEmail": "likithasiripurapu@gmail.com",
+    "items": [
+      {
+        "productId": "p002",
+        "name": "Nordic Coffee Table",
+        "price": 349,
+        "image": "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800",
+        "quantity": 1,
+        "color": "Natural Oak"
+      }
+    ],
+    "shippingAddress": {
+      "firstName": "likitha",
+      "lastName": "Siripurapu",
+      "address": "Vizag",
+      "city": "Vizag",
+      "zip": "501505",
+      "phone": "9515419988"
+    },
+    "paymentMethod": "Card",
+    "subtotal": 349,
+    "shipping": 49,
+    "discount": 0,
+    "total": 398,
+    "coupon": null,
+    "status": "Delivered",
+    "statusHistory": [
+      {
+        "status": "Processing",
+        "date": "2026-04-27T18:28:15.424Z"
+      },
+      {
+        "status": "Shipped",
+        "date": "2026-04-28T17:07:32.397Z"
+      },
+      {
+        "status": "Delivered",
+        "date": "2026-04-28T17:48:59.392Z"
+      }
+    ],
+    "createdAt": "2026-04-27T18:28:15.424Z"
+  },
+  {
+    "id": "ORD-CBC263E3",
+    "userId": "33276419-7329-400b-b42c-2d0cbab60e66",
+    "userName": "Siddharth reddy anugu",
+    "userEmail": "Siddharthreddyanugu@gmail.com",
+    "items": [
+      {
+        "productId": "p001",
+        "name": "Aria Sectional Sofa",
+        "price": 1299,
+        "image": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800",
+        "quantity": 1,
+        "color": "Beige"
+      }
+    ],
+    "shippingAddress": {
+      "firstName": "Siddharth",
+      "lastName": "reddy anugu",
+      "address": "Lbnagar",
+      "city": "Hyderabd",
+      "zip": "501505",
+      "phone": "7993027129"
+    },
+    "paymentMethod": "COD",
+    "subtotal": 1299,
+    "shipping": 0,
+    "discount": 0,
+    "total": 1299,
+    "coupon": null,
+    "status": "Delivered",
+    "statusHistory": [
+      {
+        "status": "Processing",
+        "date": "2026-04-28T17:17:31.512Z"
+      },
+      {
+        "status": "Shipped",
+        "date": "2026-04-28T17:40:14.181Z"
+      },
+      {
+        "status": "Delivered",
+        "date": "2026-04-28T17:48:51.435Z"
+      }
+    ],
+    "createdAt": "2026-04-28T17:17:31.513Z"
+  },
+  {
+    "id": "ORD-F03B4566",
+    "userId": "admin-001",
+    "userName": "Admin User",
+    "userEmail": "admin@deconest.com",
+    "items": [
+      {
+        "productId": "p002",
+        "name": "Nordic Coffee Table",
+        "price": 349,
+        "image": "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800",
+        "quantity": 1,
+        "color": "Natural Oak"
+      }
+    ],
+    "shippingAddress": {
+      "firstName": "Lokesh",
+      "lastName": "Reddy",
+      "address": "Hayathangar",
+      "city": "Hyder",
+      "zip": "501505",
+      "phone": "8794551235"
+    },
+    "paymentMethod": "COD",
+    "subtotal": 349,
+    "shipping": 49,
+    "discount": 0,
+    "total": 398,
+    "coupon": null,
+    "status": "Delivered",
+    "statusHistory": [
+      {
+        "status": "Processing",
+        "date": "2026-04-28T17:47:34.878Z"
+      },
+      {
+        "status": "Shipped",
+        "date": "2026-04-28T17:49:02.545Z"
+      },
+      {
+        "status": "Delivered",
+        "date": "2026-04-28T17:49:05.894Z"
+      }
+    ],
+    "createdAt": "2026-04-28T17:47:34.878Z"
+  }
+]

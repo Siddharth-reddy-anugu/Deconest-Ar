@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Dashboard — Deco Nest</title>
+  <link rel="stylesheet" href="/css/variables.css" /><link rel="stylesheet" href="/css/global.css" /><link rel="stylesheet" href="/css/components.css" />
+  <style>
+    .dash-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:24px; margin-bottom:24px; }
+    .order-card { border:1px solid var(--border); border-radius:var(--radius); padding:20px; margin-bottom:16px; transition:border-color var(--transition); }
+    .order-card:hover { border-color:var(--primary); }
+    .order-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid var(--border-light); flex-wrap:wrap; gap:12px; }
+    .order-items { display:flex; gap:12px; overflow-x:auto; padding-bottom:8px; }
+    .order-item-img { width:60px; height:60px; border-radius:var(--radius-sm); object-fit:cover; border:1px solid var(--border-light); }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo" href="/home.html"><div class="logo-icon">🛋️</div><span class="logo-text">Deco<span>Nest</span></span></a>
+      <div class="search-bar">
+        <div class="magnificent-search">
+          <input type="text" id="searchInput" class="search-input" placeholder="Search furniture…" autocomplete="off" />
+          <span class="search-icon">🔍</span>
+        </div>
+        <div class="search-suggestions" id="searchSuggestions"></div>
+      </div>
+      <nav class="header-nav">
+        <a class="nav-link" href="/home.html"><span class="nav-icon">🏠</span><span>Home</span></a>
+        <a class="nav-link" href="/wishlist.html"><span class="nav-icon">❤️</span><span>Wishlist</span></a>
+        <a class="nav-link" href="/cart.html"><span class="nav-icon">🛒</span><span>Cart</span></a>
+        <a class="nav-link" href="/dashboard.html"><span class="nav-icon">👤</span><span id="navUserName">Account</span></a>
+
+        <button class="theme-toggle" id="themeToggle">🌙</button>
+      </nav>
+    </div>
+  </header>
+  <div class="page-wrapper">
+    <div class="container" style="padding-top:32px;padding-bottom:64px;">
+      <div class="sidebar-layout">
+        <aside class="sidebar">
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--border-light);">
+            <div style="width:48px;height:48px;background:var(--primary-light);color:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:700;" id="userAvatar">U</div>
+            <div>
+              <div style="font-weight:600;font-size:1.05rem;" id="userName">User</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);" id="userEmail">user@example.com</div>
+            </div>
+          </div>
+          <nav>
+            <div class="sidebar-nav-link active" data-target="orders"><span class="icon">📦</span> My Orders</div>
+            <div class="sidebar-nav-link" data-target="profile"><span class="icon">👤</span> Profile Settings</div>
+            
+            <!-- Delivery Section Divider -->
+            <div id="deliverySection" style="display:none; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border-light);">
+              <p style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 12px; padding-left: 20px;">Logistics</p>
+              <a href="/delivery.html" class="sidebar-nav-link" style="color:var(--accent); font-weight: 700;"><span class="icon">🚚</span> Dispatch Hub</a>
+            </div>
+
+            <!-- Admin Section Divider -->
+            <div id="adminSection" style="display:none; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border-light);">
+              <p style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 12px; padding-left: 20px;">Admin</p>
+              <a href="/admin.html" class="sidebar-nav-link" style="color:var(--accent); font-weight: 700;"><span class="icon">🔧</span> Management Panel</a>
+            </div>
+
+            <div class="sidebar-nav-link" style="color:var(--error);margin-top:24px;" onclick="logout()"><span class="icon">🚪</span> Sign Out</div>
+
+          </nav>
+        </aside>
+        <main>
+          <div id="view-orders" class="dash-view">
+            <h2 style="margin-bottom:24px;">Order History</h2>
+            <div id="ordersList"><div class="loading-overlay"><div class="spinner"></div></div></div>
+          </div>
+          
+          <div id="view-profile" class="dash-view" style="display:none;">
+            <h2 style="margin-bottom:24px;">Profile Settings</h2>
+            <div class="dash-card">
+              <form id="profileForm">
+                <div class="form-row">
+                  <div class="form-group"><label class="form-label">Full Name</label><input type="text" id="profName" class="form-control" required /></div>
+                  <div class="form-group"><label class="form-label">Email (cannot be changed)</label><input type="email" id="profEmail" class="form-control" disabled /></div>
+                </div>
+                <div class="form-group"><label class="form-label">Phone Number</label><input type="tel" id="profPhone" class="form-control" /></div>
+                <button type="submit" class="btn btn-primary" id="profSaveBtn">Save Changes</button>
+              </form>
+            </div>
+            <h3 style="margin-bottom:16px;">Change Password</h3>
+            <div class="dash-card">
+              <form id="passwordForm">
+                <div class="form-group"><label class="form-label">Current Password</label><input type="password" id="currPw" class="form-control" required /></div>
+                <div class="form-group"><label class="form-label">New Password</label><input type="password" id="newPw" class="form-control" required minlength="8" /></div>
+                <div class="form-error" id="pwError" style="margin-bottom:12px;"></div>
+                <button type="submit" class="btn btn-outline" id="pwSaveBtn">Update Password</button>
+              </form>
+            </div>
+
+          </div>
+        </main>
+      </div>
+    </div>
+    </div>
+
+    <footer class="footer" style="margin-top: 100px;">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand"><a class="logo" href="/"><span class="logo-text">Deco<span>Nest</span></span></a><p>Experience premium furniture in your space.</p></div>
+          <div class="footer-col"><h5>Shop</h5><ul><li><a href="#">Living Room</a></li><li><a href="#">Bedroom</a></li><li><a href="#">Dining</a></li><li><a href="#">New Arrivals</a></li></ul></div>
+          <div class="footer-col"><h5>Support</h5><ul><li><a href="#">Contact Us</a></li><li><a href="#">FAQs</a></li><li><a href="#">Shipping &amp; Returns</a></li><li><a href="#">Order Tracking</a></li></ul></div>
+          <div class="footer-col"><h5>Company</h5><ul><li><a href="#">About Us</a></li><li><a href="#">Careers</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 Deco Nest. All rights reserved.</p><div style="display:flex;gap:16px;color:var(--text-muted);"><span>Fb</span><span>Tw</span><span>Ig</span></div></div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="/js/theme.js"></script><script src="/js/utils.js"></script>
+  <script>
+    (function() {
+      const u = getUser();
+      if (u && u.name) {
+        const el = document.getElementById('navUserName');
+        if (el) el.textContent = u.name.split(' ')[0];
+      }
+    })();
+  </script>
+  <script src="/js/dashboard.js"></script>
+
+</body>
+</html>

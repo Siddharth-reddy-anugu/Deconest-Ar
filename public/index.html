@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Deco Nest — Premium AR Furniture</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;500;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --accent: #b5ad88;
+      --accent-hover: #c4bd9e;
+      --bg-glass: rgba(10, 10, 10, 0.75);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #0A0A0A;
+      color: white;
+      overflow-x: hidden;
+      letter-spacing: -0.01em;
+    }
+
+    /* 🎬 CINEMATIC NAVBAR */
+    #navbar {
+      transition: all 0.4s ease;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-bottom: none;
+    }
+
+    #navbar:hover {
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 999px;
+      transition: all 0.3s ease;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .nav-link:hover {
+      color: white;
+      background: rgba(181, 173, 136, 0.15);
+      transform: translateY(-1px);
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 5.5vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: 1.2rem;
+      max-width: 30rem;
+      margin-left: auto;
+      margin-right: auto;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-hero {
+      background: var(--accent);
+      color: #0A0A0A;
+      font-weight: 800;
+      padding: 16px 44px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 12px;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 10px 30px rgba(181, 173, 136, 0.2);
+    }
+
+    .btn-hero:hover {
+      transform: scale(1.05) translateY(-3px);
+      background: white;
+      box-shadow: 0 20px 50px rgba(181, 173, 136, 0.3);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed top-0 w-full flex justify-between items-center px-12 py-6 z-50">
+    <a href="/" class="logo">DecoNest</a>
+
+    <div class="hidden lg:flex items-center gap-1">
+      <a href="/features.html" class="nav-link">Features</a>
+      <a href="/howitworks.html" class="nav-link">How it works</a>
+      <a href="/aidesign.html" class="nav-link">Studio</a>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <a href="/login.html" class="nav-link">Login</a>
+      <a href="/register.html" class="nav-link" style="background:rgba(181,173,136,0.1); border:1px solid var(--accent);">Sign Up</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="h-screen flex items-center justify-center relative overflow-hidden">
+    <video autoplay muted loop playsinline class="absolute w-full h-full object-cover opacity-40">
+      <source src="/videoy.mp4" type="video/mp4">
+    </video>
+    
+    <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/80"></div>
+
+    <div class="text-center z-10 px-6">
+      <h1 class="hero-title animate-in">
+        PLACE YOUR SPACE
+      </h1>
+
+      <p class="hero-subtitle">
+        Experience premium furniture in your real environment with augmented reality.
+      </p>
+
+      <div class="mt-12">
+        <button onclick="window.location.href='/login.html'" class="btn-hero">
+          Explore Collection
+        </button>
+      </div>
+    </div>
+  </section>
+</body>
+
+<style>
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-in {
+    animation: fadeIn 1s ease-out forwards;
+  }
+</style>
+</html>

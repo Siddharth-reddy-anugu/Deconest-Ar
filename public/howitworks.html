@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How It Works - AR Furniture Store</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fbfaf7;
+            color: #17211d;
+            line-height: 1.6;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 7%;
+            background: rgba(251, 250, 247, 0.94);
+            border-bottom: 1px solid #ddd3c5;
+            backdrop-filter: blur(14px);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            color: #27302d;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #5d6b64;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 18px;
+            border-radius: 8px;
+            background: #27302d;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(39, 48, 45, 0.18);
+        }
+
+        .btn.light {
+            background: transparent;
+            color: #27302d;
+            border: 1px solid #d8d0c4;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 50px;
+            align-items: center;
+            min-height: 90vh;
+            padding: 70px 7%;
+        }
+
+        .tag {
+            color: #557566;
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(34px, 5vw, 62px);
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(26px, 3vw, 42px);
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        p {
+            color: #5d6b64;
+            font-size: 14px;
+        }
+
+        .hero-text p {
+            max-width: 650px;
+            font-size: 16px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin: 32px 0;
+        }
+
+        .image-upload {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+
+        .image-upload input {
+            width: 0.1px;
+            height: 0.1px;
+            opacity: 0;
+            overflow: hidden;
+            position: absolute;
+            z-index: -1;
+        }
+
+        .image-upload label {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: 1px solid #d8d0c4;
+            background: white;
+            color: #27302d;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .image-name {
+            color: #5d6b64;
+            font-size: 13px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            max-width: 650px;
+        }
+
+        .stat-box {
+            background: white;
+            border: 1px solid #d8d0c4;
+            border-radius: 8px;
+            padding: 18px;
+            font-size: 13px;
+        }
+
+        .stat-box strong {
+            display: block;
+            font-size: 22px;
+            color: #17211d;
+        }
+
+        .hero-image {
+            position: relative;
+            min-height: 620px;
+            perspective: 1200px;
+        }
+
+        .image-card {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 30px 80px rgba(31, 42, 37, 0.18);
+            transform: rotateY(-7deg) rotateX(3deg);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .ar-lines {
+            position: absolute;
+            left: 8%;
+            right: 8%;
+            bottom: 10%;
+            height: 34%;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+            background-size: 42px 42px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            transform: rotateX(64deg);
+            transform-origin: bottom;
+            animation: gridMove 4s linear infinite;
+        }
+
+        section {
+            padding: 90px 7%;
+        }
+
+        .section-head {
+            max-width: 780px;
+            margin-bottom: 40px;
+        }
+
+        .process {
+            background: white;
+            border-top: 1px solid #d8d0c4;
+            border-bottom: 1px solid #d8d0c4;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .card {
+            background: #fbfaf7;
+            border: 1px solid #d8d0c4;
+            border-radius: 8px;
+            padding: 26px;
+            min-height: 330px;
+            transition: 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 22px 50px rgba(31, 42, 37, 0.12);
+        }
+
+        .number {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            background: #557566;
+            color: white;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        ul {
+            margin-top: 16px;
+            list-style: none;
+        }
+
+        li {
+            color: #5d6b64;
+            margin-bottom: 10px;
+            padding-left: 18px;
+            position: relative;
+            font-size: 14px;
+        }
+
+        li::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            background: #c99a45;
+            border-radius: 50%;
+            position: absolute;
+            left: 0;
+            top: 10px;
+        }
+
+        .demo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .demo-box {
+            position: relative;
+            min-height: 540px;
+            overflow: hidden;
+            border: 1px solid #d8d0c4;
+            border-radius: 10px;
+            background: linear-gradient(145deg, #f5f0e8, #ffffff 55%, #e8efe9);
+            perspective: 1100px;
+        }
+
+        .floor-grid {
+            position: absolute;
+            left: 8%;
+            right: 8%;
+            bottom: 10%;
+            height: 42%;
+            background-image:
+                linear-gradient(rgba(85, 117, 102, 0.22) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(85, 117, 102, 0.22) 1px, transparent 1px);
+            background-size: 34px 34px;
+            transform: rotateX(68deg);
+            transform-origin: bottom;
+        }
+
+        .sofa {
+            position: absolute;
+            left: 22%;
+            bottom: 31%;
+            width: 56%;
+            height: 28%;
+            transform-style: preserve-3d;
+            animation: sofaTurn 8s ease-in-out infinite;
+        }
+
+        .sofa div {
+            position: absolute;
+            border: 1px solid rgba(23, 33, 29, 0.18);
+            box-shadow: 0 22px 46px rgba(39, 48, 45, 0.16);
+        }
+
+        .back {
+            left: 9%;
+            bottom: 35%;
+            width: 82%;
+            height: 54%;
+            background: #4f6f61;
+            border-radius: 8px;
+        }
+
+        .base {
+            left: 6%;
+            bottom: 0;
+            width: 88%;
+            height: 42%;
+            background: #6f887b;
+            border-radius: 8px;
+        }
+
+        .seat {
+            left: 16%;
+            bottom: 14%;
+            width: 68%;
+            height: 34%;
+            background: #87a094;
+            border-radius: 8px;
+        }
+
+        .left-arm,
+        .right-arm {
+            bottom: 5%;
+            width: 13%;
+            height: 58%;
+            background: #557566;
+            border-radius: 8px;
+        }
+
+        .left-arm {
+            left: 0;
+        }
+
+        .right-arm {
+            right: 0;
+        }
+
+        .measure {
+            position: absolute;
+            left: 22%;
+            right: 22%;
+            bottom: 22%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #b56b46;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .measure::before,
+        .measure::after {
+            content: "";
+            flex: 1;
+            height: 2px;
+            background: #b56b46;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .detail-card {
+            background: white;
+            border: 1px solid #d8d0c4;
+            border-radius: 8px;
+            padding: 28px;
+        }
+
+        .icon {
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            background: #27302d;
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .compare {
+            background: #edf3ef;
+        }
+
+        .compare-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .phone {
+            max-width: 380px;
+            margin: auto;
+            padding: 16px;
+            border-radius: 38px;
+            background: #151a18;
+            box-shadow: 0 30px 80px rgba(23, 33, 29, 0.25);
+        }
+
+        .screen {
+            overflow: hidden;
+            border-radius: 26px;
+            background: #fbfaf7;
+        }
+
+        .screen img {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+        }
+
+        .phone-content {
+            padding: 20px;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .chip {
+            padding: 7px 10px;
+            border-radius: 999px;
+            background: #e8efe9;
+            color: #557566;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .swatches {
+            display: flex;
+            gap: 10px;
+            margin: 18px 0;
+        }
+
+        .swatch {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 1px #d8d0c4;
+            cursor: pointer;
+        }
+
+        .green {
+            background: #557566;
+        }
+
+        .clay {
+            background: #b56b46;
+        }
+
+        .sand {
+            background: #c7b79c;
+        }
+
+        .black {
+            background: #2f3432;
+        }
+
+        .spec {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 14px 0;
+            border-bottom: 1px solid #d8d0c4;
+            color: #5d6b64;
+            font-size: 14px;
+        }
+
+        .spec strong {
+            color: #17211d;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .final {
+            margin: 0 7% 60px;
+            padding: 45px;
+            border-radius: 10px;
+            background: #27302d;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .final p {
+            color: rgba(255, 255, 255, 0.75);
+            max-width: 720px;
+        }
+
+        .final .btn {
+            background: #c99a45;
+            color: #17211d;
+        }
+
+        .btn-icon {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-icon .arrow {
+            font-size: 15px;
+            line-height: 1;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: 0.7s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes gridMove {
+            from {
+                background-position: 0 0, 0 0;
+            }
+
+            to {
+                background-position: 42px 42px, 42px 42px;
+            }
+        }
+
+        @keyframes sofaTurn {
+
+            0%,
+            100% {
+                transform: rotateY(-14deg) rotateX(3deg);
+            }
+
+            50% {
+                transform: rotateY(14deg) rotateX(3deg);
+            }
+        }
+
+        @media (max-width: 1000px) {
+
+            .hero,
+            .demo,
+            .compare-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .steps,
+            .details-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-image {
+                min-height: 520px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding-top: 45px;
+            }
+
+            .stats,
+            .steps,
+            .details-grid,
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image,
+            .demo-box {
+                min-height: 420px;
+            }
+
+            .image-card {
+                transform: none;
+            }
+
+            .final {
+                flex-direction: column;
+                align-items: flex-start;
+                margin-inline: 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar" style="padding: 18px 7%; background: white; border-bottom: 1px solid #ddd3c5; backdrop-filter: blur(14px); position: sticky; top: 0; z-index: 20;">
+        <div class="logo" style="color:#b5ad88; font-weight:800; font-size:1.6rem; letter-spacing:-0.03em; text-transform:uppercase;">DecoNest</div>
+        <div class="nav-links">
+            <a href="/" style="color:#5d6b64;">Home</a>
+            <a href="/features.html" style="color:#5d6b64;">Features</a>
+            <a href="/aidesign.html" style="color:#5d6b64;">Studio</a>
+        </div>
+        <a class="btn" href="/login.html" style="background:#b5ad88; color:white; border-radius:999px; padding:10px 24px; text-transform:uppercase; font-size:12px; font-weight:800;">Login</a>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-text reveal">
+            <p class="tag">How AR furniture shopping works</p>
+            <h1>See furniture in your room before you buy.</h1>
+            <p>
+                This page explains the full AR furniture shopping journey. Customers can scan their room,
+                place a true-size product, compare colors, check measurements, and buy with more confidence.
+            </p>
+            <div class="hero-buttons">
+                <a class="btn" href="#process">Explore Process</a>
+                <a class="btn light" href="#details">View Details</a>
+            </div>
+            <div class="image-upload">
+                <input type="file" id="imagePicker" accept="image/*">
+                <label for="imagePicker">Choose Your Image</label>
+                <span class="image-name" id="imageName">Default image is showing</span>
+            </div>
+            <div class="stats">
+                <div class="stat-box"><strong data-count="4">0</strong><span>Simple steps</span></div>
+                <div class="stat-box"><strong>3D</strong><span>Product preview</span></div>
+                <div class="stat-box"><strong>AR</strong><span>Room placement</span></div>
+            </div>
+        </div>
+
+        <div class="hero-image reveal">
+            <div class="image-card">
+                <img class="changeable-image" src="WhatsApp Image 2026-04-27 at 8.48.41 PM.jpeg"
+                    alt="AR furniture preview in a living room">
+                <div class="ar-lines"></div>
+            </div>
+        </div>
+    </header>
+
+    <section id="process" class="process">
+        <div class="section-head reveal">
+            <p class="tag">Customer journey</p>
+            <h2>From camera scan to confident checkout</h2>
+            <p>
+                The AR experience should feel simple for customers, but behind the scenes it handles room
+                scanning, product scale, model loading, rotation, material changes, and checkout flow.
+            </p>
+        </div>
+
+        <div class="steps">
+            <div class="card reveal">
+                <div class="number">01</div>
+                <h3>Scan the room</h3>
+                <p>The phone camera detects floors, walls, and flat surfaces so furniture can be placed correctly.</p>
+                <ul>
+                    <li>Camera opens only after user action</li>
+                    <li>Floor detection finds a stable area</li>
+                    <li>Lighting helps the model match the room</li>
+                </ul>
+            </div>
+
+            <div class="card reveal">
+                <div class="number">02</div>
+                <h3>Select furniture</h3>
+                <p>The customer chooses a sofa, chair, table, bed, or cabinet from the product catalog.</p>
+                <ul>
+                    <li>Real dimensions are loaded</li>
+                    <li>Materials and colors can change</li>
+                    <li>3D model loads quickly on mobile</li>
+                </ul>
+            </div>
+
+            <div class="card reveal">
+                <div class="number">03</div>
+                <h3>Place and adjust</h3>
+                <p>The shopper taps the floor to place the item, then rotates or moves it to check fit.</p>
+                <ul>
+                    <li>Product stays true to scale</li>
+                    <li>Rotation checks room alignment</li>
+                    <li>Measurements reduce confusion</li>
+                </ul>
+            </div>
+
+            <div class="card reveal">
+                <div class="number">04</div>
+                <h3>Review and buy</h3>
+                <p>After previewing, the customer returns to product details, delivery options, and cart.</p>
+                <ul>
+                    <li>Preview can be saved</li>
+                    <li>Size confidence improves</li>
+                    <li>Checkout is closer to the decision</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="demo">
+        <div class="demo-box reveal">
+            <div class="floor-grid"></div>
+            <div class="sofa">
+                <div class="back"></div>
+                <div class="base"></div>
+                <div class="seat"></div>
+                <div class="left-arm"></div>
+                <div class="right-arm"></div>
+            </div>
+            <div class="measure">84 in</div>
+        </div>
+
+        <div class="reveal">
+            <p class="tag">3D placement</p>
+            <h2>The furniture behaves like it is already in the room</h2>
+            <p>
+                AR is useful because it answers practical questions. Will the sofa block the walking path?
+                Does the color match the wall? Is the table too large for the room?
+            </p>
+            <ul>
+                <li>Tap placement puts the item on the detected floor.</li>
+                <li>Rotation helps check angles and clearance.</li>
+                <li>Measurements show width, depth, height, and spacing.</li>
+                <li>Color swatches update materials without losing placement.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="details">
+        <div class="section-head reveal">
+            <p class="tag">Intermediate AR details</p>
+            <h2>What happens behind the preview</h2>
+            <p>
+                These are the technical parts that make the AR furniture page professional and reliable.
+            </p>
+        </div>
+
+        <div class="details-grid">
+            <div class="detail-card reveal">
+                <div class="icon">01</div>
+                <h3>Surface tracking</h3>
+                <p>AR detects horizontal and vertical planes using the camera and phone sensors.</p>
+            </div>
+
+            <div class="detail-card reveal">
+                <div class="icon">02</div>
+                <h3>3D product models</h3>
+                <p>Furniture models should use accurate size, optimized textures, and smooth geometry.</p>
+            </div>
+
+            <div class="detail-card reveal">
+                <div class="icon">03</div>
+                <h3>Realistic lighting</h3>
+                <p>Soft shadows and material roughness make the product feel natural in the room.</p>
+            </div>
+
+            <div class="detail-card reveal">
+                <div class="icon">04</div>
+                <h3>Accurate scale</h3>
+                <p>Width, depth, height, and clearance help customers understand if the item fits.</p>
+            </div>
+
+            <div class="detail-card reveal">
+                <div class="icon">05</div>
+                <h3>Mobile-first design</h3>
+                <p>Buttons, instructions, and controls must be easy to use on a phone screen.</p>
+            </div>
+
+            <div class="detail-card reveal">
+                <div class="icon">06</div>
+                <h3>Privacy and trust</h3>
+                <p>The camera should only be used for preview unless the user chooses to save a snapshot.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="compare">
+        <div class="compare-layout">
+            <div class="reveal">
+                <p class="tag">Product decision</p>
+                <h2>AR connects the room preview with shopping details</h2>
+                <p>
+                    A good AR furniture page keeps product facts close to the visual preview. Customers need
+                    size, color, material, stock, delivery, and return information before buying.
+                </p>
+
+                <div class="spec"><strong>Model format</strong><span>GLB for web, USDZ for iOS</span></div>
+                <div class="spec"><strong>Load target</strong><span>Under 3 to 5 seconds</span></div>
+                <div class="spec"><strong>Main data</strong><span>Width, depth, height, materials</span></div>
+                <div class="spec"><strong>Fallback</strong><span>3D viewer plus product photos</span></div>
+            </div>
+
+            <div class="phone reveal">
+                <div class="screen">
+                    <img class="changeable-image" src="AR Furniture App.png" alt="Mobile AR preview">
+                    <div class="phone-content">
+                        <div class="chips">
+                            <span class="chip">True scale</span>
+                            <span class="chip">In stock</span>
+                            <span class="chip">AR ready</span>
+                        </div>
+                        <h3>Luna Modular Sofa</h3>
+                        <p>Preview in your room, change color, rotate placement, then add to cart.</p>
+                        <div class="swatches">
+                            <span class="swatch green"></span>
+                            <span class="swatch clay"></span>
+                            <span class="swatch sand"></span>
+                            <span class="swatch black"></span>
+                        </div>
+                        <button class="btn" style="width:100%">Add to cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq">
+        <div class="section-head reveal">
+            <p class="tag">Clear answers</p>
+            <h2>Questions customers may ask</h2>
+        </div>
+
+        <div class="faq-grid">
+            <div class="detail-card reveal">
+                <h3>What devices support AR?</h3>
+                <p>Modern iPhone, iPad, and Android devices with camera access can support AR previews.</p>
+            </div>
+
+            <div class="detail-card reveal">
+                <h3>Why is AR useful?</h3>
+                <p>It helps customers judge size, color, and room fit before buying furniture online.</p>
+            </div>
+
+            <div class="detail-card reveal">
+                <h3>What should be prepared?</h3>
+                <p>Product dimensions, optimized 3D models, material options, images, and fallback previews.</p>
+            </div>
+
+            <div class="detail-card reveal">
+                <h3>How detailed should models be?</h3>
+                <p>Models should look realistic but remain light enough to load smoothly on mobile.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="final reveal">
+        <div>
+            <h2>Ready to make furniture shopping easier?</h2>
+            <p>
+                AR turns a normal product page into a room-planning experience with clear steps,
+                realistic previews, and practical buying information.
+            </p>
+        </div>
+        <a class="btn btn-icon" href="#">
+            <span class="arrow">←</span>
+            <span>Back to top</span>
+        </a>
+    </div>
+
+    <script>
+        const revealItems = document.querySelectorAll(".reveal");
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                }
+            });
+        }, { threshold: 0.15 });
+
+        revealItems.forEach((item) => observer.observe(item));
+
+        const count = document.querySelector("[data-count]");
+        if (count) {
+            let value = 0;
+            const target = Number(count.dataset.count);
+            const timer = setInterval(() => {
+                value += 1;
+                count.textContent = value;
+                if (value >= target) clearInterval(timer);
+            }, 120);
+        }
+
+        document.querySelectorAll(".swatch").forEach((swatch) => {
+            swatch.addEventListener("click", () => {
+                document.querySelectorAll(".swatch").forEach((item) => item.style.outline = "none");
+                swatch.style.outline = "3px solid #c99a45";
+            });
+        });
+
+        const imagePicker = document.getElementById("imagePicker");
+        const imageName = document.getElementById("imageName");
+        const changeableImages = document.querySelectorAll(".changeable-image");
+
+        imagePicker.addEventListener("change", () => {
+            const file = imagePicker.files[0];
+            if (!file) return;
+
+            const imageUrl = URL.createObjectURL(file);
+            changeableImages.forEach((image) => {
+                image.src = imageUrl;
+            });
+            imageName.textContent = file.name;
+        });
+    </script>
+</body>
+
+</html>
