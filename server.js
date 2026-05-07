@@ -43,6 +43,7 @@ initFile('orders.json', []);
 initFile('reviews.json', []);
 initFile('carts.json', {});
 initFile('wishlists.json', {});
+initFile('support.json', {});
 
 // Routes
 app.use('/api/auth', require('./routes/auth'));
@@ -52,6 +53,7 @@ app.use('/api/wishlist', require('./routes/wishlist'));
 app.use('/api/orders', require('./routes/orders'));
 app.use('/api/reviews', require('./routes/reviews'));
 app.use('/api/admin', require('./routes/admin'));
+app.use('/api/support', require('./routes/support'));
 
 // Serve index.html for all non-API routes
 app.get('*', (req, res) => {

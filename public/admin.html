@@ -39,6 +39,7 @@
             <div class="sidebar-nav-link" data-target="products"><span class="icon">🛋️</span> Products</div>
             <div class="sidebar-nav-link" data-target="promotions"><span class="icon">🏷️</span> Promotions</div>
             <div class="sidebar-nav-link" data-target="users"><span class="icon">👥</span> Users</div>
+            <div class="sidebar-nav-link" data-target="support"><span class="icon">💬</span> Customer Support</div>
           </nav>
         </aside>
         <main>
@@ -112,6 +113,21 @@
               </table>
             </div>
           </div>
+
+          <div id="view-support" class="dash-view" style="display:none;">
+            <h2 style="margin-bottom:24px;">Customer Support</h2>
+            <div class="admin-support-layout">
+              <div class="conversation-list" id="conversationList">
+                <div style="padding:20px;text-align:center;color:var(--text-muted);">No active conversations</div>
+              </div>
+              <div class="active-chat" id="activeChat">
+                <div style="flex:1;display:flex;align-items:center;justify-content:center;color:var(--text-muted);flex-direction:column;gap:12px;">
+                  <span style="font-size:3rem;">💬</span>
+                  <p>Select a conversation to start chatting</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </main>
       </div>
     </div>
@@ -155,6 +171,7 @@
 
 
   <div id="toast-container"></div>
+  <link rel="stylesheet" href="/css/support.css" />
   <script src="/js/theme.js"></script><script src="/js/utils.js"></script><script src="/js/admin.js"></script>
 </body>
 </html>

@@ -31,5 +31,16 @@
     "phone": "",
     "addresses": [],
     "createdAt": "2026-04-28T15:26:22.025Z"
+  },
+  {
+    "id": "f6a0cbed-7791-437f-bf3c-c6fa65ba188b",
+    "name": "Siddharth reddy",
+    "email": "Siddharthreddyanugu09@gmail.com",
+    "password": "$2a$10$.PD4.O/o7KdYqfAQhUqXj.KPtoOSgLCJZz44r/oUnGJ64SnxbzhvC",
+    "role": "user",
+    "avatar": "",
+    "phone": "",
+    "addresses": [],
+    "createdAt": "2026-04-29T17:24:21.588Z"
   }
 ]

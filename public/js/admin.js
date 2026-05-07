@@ -258,5 +258,127 @@ document.getElementById('productForm').addEventListener('submit', async (e) => {
   } catch { showToast('Error saving product', 'error'); }
 });
 
+// Support Functionality
+let activeUserId = null;
+let supportPollingInterval = null;
+
+async function loadConversations() {
+  try {
+    const conversations = await apiAuth('/api/support/conversations');
+    const list = document.getElementById('conversationList');
+    
+    if (conversations.length === 0) {
+      list.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text-muted);">No active conversations</div>';
+      return;
+    }
+
+    list.innerHTML = conversations.map(c => `
+      <div class="conv-item ${activeUserId === c.userId ? 'active' : ''}" onclick="selectConversation('${c.userId}', '${c.userName}')">
+        <div class="name">${c.userName} ${c.unreadCount > 0 ? `<span class="unread">${c.unreadCount}</span>` : ''}</div>
+        <div class="last-msg">${c.lastMessage}</div>
+        <div class="meta">
+          <span style="font-size:0.7rem;color:var(--text-muted);">${formatDate(c.lastTimestamp)}</span>
+        </div>
+      </div>
+    `).join('');
+  } catch (err) {
+    console.error('Failed to load conversations', err);
+  }
+}
+
+window.selectConversation = async (userId, userName) => {
+  activeUserId = userId;
+  
+  // Update UI to show chat
+  const chatArea = document.getElementById('activeChat');
+  chatArea.innerHTML = `
+    <div class="active-chat-header">
+      <div>
+        <h3 style="margin:0;">Chat with ${userName}</h3>
+        <span style="font-size:0.8rem;color:var(--text-muted);">User ID: ${userId}</span>
+      </div>
+    </div>
+    <div class="active-chat-messages" id="adminChatMessages">
+      <div class="loading-overlay"><div class="spinner"></div></div>
+    </div>
+    <form class="active-chat-input" id="adminChatForm">
+      <input type="text" id="adminChatInput" class="form-control" placeholder="Type your reply..." autocomplete="off">
+      <button type="submit" class="btn btn-primary">Send Message</button>
+    </form>
+  `;
+
+  // Attach event listener to new form
+  document.getElementById('adminChatForm').onsubmit = handleAdminSend;
+
+  // Mark as read
+  await apiAuth(`/api/support/mark-read/${userId}`, { method: 'POST' });
+  
+  loadConversations(); // Refresh list to update unread counts
+  loadAdminMessages();
+  
+  // Highlight active item
+  document.querySelectorAll('.conv-item').forEach(el => el.classList.remove('active'));
+  loadConversations(); // Re-render to show active
+};
+
+async function loadAdminMessages() {
+  if (!activeUserId) return;
+  try {
+    const messages = await apiAuth(`/api/support/messages/${activeUserId}`);
+    const messagesDiv = document.getElementById('adminChatMessages');
+    if (!messagesDiv) return;
+
+    messagesDiv.innerHTML = messages.map(msg => `
+      <div class="message ${msg.senderRole === 'admin' ? 'user' : 'admin'}" style="max-width:70%; ${msg.senderRole === 'admin' ? 'align-self: flex-end;' : 'align-self: flex-start;'}">
+        ${msg.text}
+        <span class="time">${new Date(msg.timestamp).toLocaleTimeString()}</span>
+      </div>
+    `).join('');
+    
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+  } catch (err) {
+    console.error('Failed to load messages', err);
+  }
+}
+
+async function handleAdminSend(e) {
+  e.preventDefault();
+  const input = document.getElementById('adminChatInput');
+  const text = input.value.trim();
+  if (!text || !activeUserId) return;
+
+  input.value = '';
+  try {
+    await apiAuth('/api/support/send', {
+      method: 'POST',
+      body: JSON.stringify({ text, recipientId: activeUserId })
+    });
+    loadAdminMessages();
+    loadConversations();
+  } catch (err) {
+    showToast('Failed to send message', 'error');
+  }
+}
+
+// Initial load and tab switching logic
+document.querySelectorAll('.sidebar-nav-link').forEach(link => {
+  link.addEventListener('click', () => {
+    if (link.dataset.target === 'support') {
+      loadConversations();
+      if (!supportPollingInterval) {
+        supportPollingInterval = setInterval(() => {
+          loadConversations();
+          loadAdminMessages();
+        }, 4000);
+      }
+    } else {
+      if (supportPollingInterval) {
+        clearInterval(supportPollingInterval);
+        supportPollingInterval = null;
+      }
+    }
+  });
+});
+
 loadAdminData();
 

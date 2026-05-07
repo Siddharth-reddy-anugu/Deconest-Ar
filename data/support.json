@@ -1,0 +1,24 @@
+{
+  "test-user": [
+    {
+      "id": "test-1",
+      "senderId": "test-user",
+      "senderName": "Test User",
+      "senderRole": "user",
+      "text": "Hello, is anyone there?",
+      "timestamp": "2026-04-29T17:27:54.913Z",
+      "read": false
+    }
+  ],
+  "f6a0cbed-7791-437f-bf3c-c6fa65ba188b": [
+    {
+      "id": "ff83be1b-adbf-4ffc-932a-5c32a4c26372",
+      "senderId": "f6a0cbed-7791-437f-bf3c-c6fa65ba188b",
+      "senderName": "Siddharth reddy",
+      "senderRole": "user",
+      "text": "MY order is delayed",
+      "timestamp": "2026-04-30T06:18:19.771Z",
+      "read": false
+    }
+  ]
+}
